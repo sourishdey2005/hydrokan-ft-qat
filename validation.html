@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HydroKAN-FT-QAT | Validation Figures & Quantization Audit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body data-page="validation">
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand-block">
+        <span class="badge-tag">TERRE POLICY CENTRE // EXPERIMENTAL VALIDATION & QUANTIZATION AUDIT</span>
+        <h1 class="site-title">HydroKAN-FT-QAT</h1>
+        <p class="site-subtitle">
+          Station-Grouped Cross-Validation, FP32 vs. INT8 Quantization Parity &amp; 10,000-Sample Synthetic Stress Benchmark
+        </p>
+      </div>
+      <div class="engine-status-card">
+        <div class="status-row">
+          <span class="status-dot ready"></span>
+          <span class="status-label">AUDIT ARTIFACTS VERIFIED</span>
+        </div>
+        <div class="status-meta">Click any figure below to inspect at 100% full-screen scale</div>
+      </div>
+    </div>
+
+    <nav class="nav-bar">
+      <div class="container nav-inner">
+        <a href="./index.html" class="nav-link">01. Live Triage Terminal</a>
+        <a href="./validation.html" class="nav-link active">02. Validation &amp; Audit Figures</a>
+        <a href="./architecture.html" class="nav-link">03. Model Architecture &amp; BIS Standards</a>
+        <a href="./dossier.html" class="nav-link">04. TERRE Fellowship Dossier</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container page-content">
+    <!-- Quantization & Benchmark Comparison Tables -->
+    <section class="panel mb-28">
+      <div class="panel-header">
+        <div>
+          <h2>01 // FP32 vs. Selective INT8 ONNX Quantization Fidelity Benchmark</h2>
+          <p class="panel-desc">
+            Sensitivity-guided mixed-precision quantization preserves periodic boundary layers in FP32 while compressing transformer and KAN weights to INT8.
+          </p>
+        </div>
+      </div>
+
+      <div class="table-responsive">
+        <table class="audit-table large-table">
+          <thead>
+            <tr>
+              <th>Model Artifact</th>
+              <th>Binary Size</th>
+              <th>Corpus Accuracy</th>
+              <th>ROC-AUC</th>
+              <th>FP32 Prediction Agreement</th>
+              <th>Max Prob Drift</th>
+              <th>10k Synthetic Accuracy</th>
+              <th>Deployment Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>hydrokan_ft_fp32.onnx</strong> (Reference)</td>
+              <td><code>5,483.2 KB</code></td>
+              <td><code>99.10%</code></td>
+              <td><code>0.9979</code></td>
+              <td><code>100.00%</code></td>
+              <td><code>0.00000</code></td>
+              <td><code>97.90%</code></td>
+              <td><span class="pill-pass">BASELINE</span></td>
+            </tr>
+            <tr class="row-highlight">
+              <td><strong>hydrokan_ft_int8_dynamic.onnx</strong></td>
+              <td><code>1,952.9 KB</code></td>
+              <td><code>99.07%</code></td>
+              <td><code>0.9979</code></td>
+              <td><code>99.95%</code></td>
+              <td><code>0.04225</code></td>
+              <td><code>98.06% (+0.16%)</code></td>
+              <td><span class="pill-pass">ACTIVE PRODUCTION</span></td>
+            </tr>
+            <tr>
+              <td><strong>hydrokan_ft_int8_static_qdq.onnx</strong></td>
+              <td><code>2,564.1 KB</code></td>
+              <td><code>84.48%</code></td>
+              <td><code>0.9349</code></td>
+              <td><code>84.33%</code></td>
+              <td><code>0.84506</code></td>
+              <td><code>--</code></td>
+              <td><span class="pill-viol">REJECTED (CLIPPING)</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Full-Size Figure 1 -->
+    <figure class="figure-plate">
+      <div class="plate-header">
+        <div>
+          <span class="badge-tag">FIGURE 01 // MULTI-CORPUS HARMONIZATION</span>
+          <h3>Sensor Completeness &amp; BIS IS 10500:2012 Class Balance Across Sources (n = 7,660)</h3>
+        </div>
+        <button type="button" class="btn-preset zoom-trigger" data-img="./eda_corpus_overview.png" data-caption="Fig 1. Multi-Corpus Harmonization (n = 7,660): Sensor completeness heatmap and BIS potability class distribution across CPCB water_dataX.csv, CGWB 2025, and reference corpora.">
+          Expand Full-Screen
+        </button>
+      </div>
+      <div class="plate-img-wrap">
+        <img src="./eda_corpus_overview.png" alt="Harmonized Corpus Completeness and Class Distribution" class="zoomable-img" data-caption="Fig 1. Multi-Corpus Harmonization (n = 7,660): Sensor completeness heatmap and BIS potability class distribution." />
+      </div>
+      <figcaption class="plate-caption">
+        <strong>Experimental Interpretation:</strong> Demonstrates why availability-masked tokenization is mandatory: CPCB <code>water_dataX.csv</code> records biological and river telemetry (<code>Temp</code>, <code>D.O.</code>, <code>pH</code>, <code>Conductivity</code>, <code>B.O.D.</code>, <code>Nitrate</code>, <code>Fecal Coliform</code>), whereas aquifer benchmarks provide hardness, trace metals, and disinfection byproducts.
+      </figcaption>
+    </figure>
+
+    <!-- Full-Size Figure 2 -->
+    <figure class="figure-plate">
+      <div class="plate-header">
+        <div>
+          <span class="badge-tag">FIGURE 02 // BIAS-VARIANCE &amp; QAT CONVERGENCE AUDIT</span>
+          <h3>5-Fold Station-Grouped Learning Trajectories &amp; Generalization Gap (0.37%)</h3>
+        </div>
+        <button type="button" class="btn-preset zoom-trigger" data-img="./overfitting_underfitting_audit.png" data-caption="Fig 2. Bias-Variance & QAT Convergence Audit: Multi-task physics loss convergence across 135 FP32 epochs + 35 QAT fine-tuning epochs, achieving 99.20% mean train accuracy vs. 98.82% mean validation accuracy (0.37% gap).">
+          Expand Full-Screen
+        </button>
+      </div>
+      <div class="plate-img-wrap">
+        <img src="./overfitting_underfitting_audit.png" alt="5-Fold Overfitting and Underfitting Diagnostic Curves" class="zoomable-img" data-caption="Fig 2. Bias-Variance & QAT Convergence Audit: 5-fold station-grouped training (99.20%) vs. validation (98.82%) accuracy." />
+      </div>
+      <figcaption class="plate-caption">
+        <strong>Experimental Interpretation:</strong> Across all 5 station-disjoint folds, validation accuracy stabilizes above 98.3% with a mean generalization gap of just <code>0.37%</code> (Fold 5 validation accuracy of <code>98.89%</code> even exceeds training accuracy of <code>98.76%</code>), confirming zero station memorization or underfitting.
+      </figcaption>
+    </figure>
+
+    <!-- Full-Size Figure 3 -->
+    <figure class="figure-plate">
+      <div class="plate-header">
+        <div>
+          <span class="badge-tag">FIGURE 03 // 10,000-SAMPLE SYNTHETIC HYDROLOGICAL STRESS TEST</span>
+          <h3>Confusion Matrix, FP32 vs. INT8 ROC Overlay (AUC = 0.9976) &amp; Probability Calibration</h3>
+        </div>
+        <button type="button" class="btn-preset zoom-trigger" data-img="./synthetic_evaluation_curves.png" data-caption="Fig 3. 10,000-Sample Synthetic Indian Hydrological Stress Benchmark: Normalized confusion matrix (98.40% non-potable specificity, 97.79% potable sensitivity), FP32 vs INT8 ROC overlay (AUC 0.9976), and probability reliability curve.">
+          Expand Full-Screen
+        </button>
+      </div>
+      <div class="plate-img-wrap">
+        <img src="./synthetic_evaluation_curves.png" alt="Synthetic Benchmark Confusion Matrix ROC and Reliability Curve" class="zoomable-img" data-caption="Fig 3. 10,000-Sample Synthetic Indian Hydrological Stress Benchmark: Confusion matrix, ROC overlay, and calibration curve." />
+      </div>
+      <figcaption class="plate-caption">
+        <strong>Experimental Interpretation:</strong> Evaluated across 6 Indian hydrogeochemical regimes with 25% random sensor dropout, the INT8 production model achieves <code>98.06%</code> overall accuracy (<code>99.88%</code> on Himalayan clean surface water, <code>99.84%</code> on BIS municipal water, <code>99.80%</code> on Deccan fluoride/saline aquifers, and <code>99.70%</code> on urban sewage plumes).
+      </figcaption>
+    </figure>
+  </main>
+
+  <!-- Full-Screen Lightbox Modal -->
+  <div class="lightbox-backdrop" id="lightboxModal" aria-hidden="true">
+    <div class="lightbox-dialog">
+      <div class="lightbox-top">
+        <span id="lightboxCaption" class="lightbox-caption">Figure Preview</span>
+        <button type="button" class="btn-primary btn-sm" id="btnCloseLightbox">Close (Esc)</button>
+      </div>
+      <div class="lightbox-body">
+        <img id="lightboxImg" src="" alt="Full-screen scientific plate" />
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div><strong>HydroKAN-FT-QAT</strong></div>
+      <div class="footer-right">Made By Sourish Dey — <a href="https://sourishdeyportfolio.vercel.app/" target="_blank">Portfolio</a></div>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>

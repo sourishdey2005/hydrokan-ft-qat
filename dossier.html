@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HydroKAN-FT-QAT | TERRE Fellowship Technical Dossier</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body data-page="dossier">
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand-block">
+        <span class="badge-tag">TERRE POLICY CENTRE // FELLOWSHIP SUBMISSION DOSSIER</span>
+        <h1 class="site-title">HydroKAN-FT-QAT</h1>
+        <p class="site-subtitle">
+          Project Proposal, Societal Impact Framework &amp; Field Deployment Blueprint for Rural Indian Groundwater Monitoring
+        </p>
+      </div>
+      <div class="engine-status-card">
+        <div class="status-row">
+          <span class="status-dot ready"></span>
+          <span class="status-label">SUBMISSION READY</span>
+        </div>
+        <div class="status-meta">Theme: Environment-Friendly Technology &amp; Clean Water Innovation</div>
+      </div>
+    </div>
+
+    <nav class="nav-bar">
+      <div class="container nav-inner">
+        <a href="./index.html" class="nav-link">01. Live Triage Terminal</a>
+        <a href="./validation.html" class="nav-link">02. Validation &amp; Audit Figures</a>
+        <a href="./architecture.html" class="nav-link">03. Model Architecture &amp; BIS Standards</a>
+        <a href="./dossier.html" class="nav-link active">04. TERRE Fellowship Dossier</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container page-content">
+    <section class="panel dossier-paper">
+      <div class="dossier-meta-bar">
+        
+        <span><strong>ARTIFACT SIZE:</strong> 1.95 MB INT8 ONNX (Offline WebAssembly)</span>
+      </div>
+
+      <h2 class="dossier-heading">
+        HydroKAN-FT-QAT: Uncertainty-Calibrated Neuro-Symbolic Machine Learning &amp; BIS IS 10500:2012 Rule Engine for Rapid Rural Groundwater Potability Screening
+      </h2>
+
+      <div class="dossier-section">
+        <h3>1. Environmental Problem Statement</h3>
+        <p>
+          Rural and peri-urban communities across India depend heavily on shallow aquifers and surface water sources threatened by geogenic arsenic and fluoride mobilization, agricultural nitrate leaching, salinity intrusion, and untreated biological contamination. Conventional NABL-accredited laboratory testing incurs multi-day turnaround delays, whereas low-cost field test kits frequently produce incomplete parameter readings (e.g., only pH, electrical conductivity, and turbidity). Deploying uncalibrated black-box machine learning classifiers in this setting risks dangerous false-safe predictions when critical trace contaminants are unmeasured.
+        </p>
+      </div>
+
+      <div class="dossier-section">
+        <h3>2. Technical Innovation &amp; Methodology</h3>
+        <p>
+          We introduce <strong>HydroKAN-FT-QAT</strong>, a hybrid neuro-symbolic tabular architecture trained across <code>7,660</code> deduplicated water quality records harmonized from Central Pollution Control Board (CPCB) historical monitoring stations (<code>water_dataX.csv</code>), Central Ground Water Board (CGWB) Indian aquifer profiles, and global reference logs:
+        </p>
+        <ul class="dossier-list">
+          <li><strong>Availability-Masked Periodic Tokenization:</strong> Encodes 18 physicochemical/biological sensors and 8 derived ionic ratios alongside an explicit binary availability mask so field workers can run valid inference with as few as 3–4 measured parameters.</li>
+          <li><strong>RBF Kolmogorov-Arnold Decision Heads:</strong> Captures sharp regulatory threshold transitions without custom CUDA kernels, preserving full ONNX portability.</li>
+          <li><strong>Split Conformal Uncertainty Quantification:</strong> Guarantees <code>95.01%</code> empirical marginal coverage (<code>q&#770; = 0.2243</code>), isolating borderline water samples for mandatory physical laboratory verification while resolving <code>95.81%</code> of clear samples autonomously at <code>99.17%</code> accuracy.</li>
+          <li><strong>Quantization-Aware Training (QAT):</strong> Compresses the 5-fold ensemble by 64% (from <code>5.48 MB</code> to <code>1.95 MB</code>) with <code>100.16%</code> accuracy retention on the 10,000-sample synthetic stress benchmark.</li>
+        </ul>
+      </div>
+
+      <div class="dossier-section">
+        <h3>3. Zero-Infrastructure Grassroots Deployment</h3>
+        <p>
+          By executing the quantized INT8 ONNX computation graph directly inside standard mobile and desktop web browsers via WebAssembly (<code>onnxruntime-web</code>), Gram Panchayats, Jal Jeevan Mission field technicians, and school eco-clubs can screen borewell water offline without cloud GPU servers or recurring API costs.
+        </p>
+      </div>
+
+      <div class="dossier-actions">
+        <a href="./index.html" class="btn-primary">Launch Interactive Triage Terminal &rarr;</a>
+        <a href="./validation.html" class="btn-preset">Inspect Full-Resolution Audit Plates &rarr;</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div><strong>HydroKAN-FT-QAT</strong></div>
+      <div class="footer-right">Made By Sourish Dey — <a href="https://sourishdeyportfolio.vercel.app/" target="_blank">Portfolio</a></div>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HydroKAN-FT-QAT | Architecture & BIS IS 10500:2012 Standards</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body data-page="architecture">
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand-block">
+        <span class="badge-tag">TERRE POLICY CENTRE // NEURO-SYMBOLIC ARCHITECTURE &amp; REGULATORY ENGINE</span>
+        <h1 class="site-title">HydroKAN-FT-QAT</h1>
+        <p class="site-subtitle">
+          Mathematical Formulation, Periodic Feature Tokenization, RBF-KAN Spline Heads &amp; BIS IS 10500:2012 Specification Table
+        </p>
+      </div>
+      <div class="engine-status-card">
+        <div class="status-row">
+          <span class="status-dot ready"></span>
+          <span class="status-label">5-FOLD ENSEMBLE GRAPH</span>
+        </div>
+        <div class="status-meta">26 Derived + Raw Features &bull; 3 Pre-LN Attention Blocks &bull; RBF-KAN Heads</div>
+      </div>
+    </div>
+
+    <nav class="nav-bar">
+      <div class="container nav-inner">
+        <a href="./index.html" class="nav-link">01. Live Triage Terminal</a>
+        <a href="./validation.html" class="nav-link">02. Validation &amp; Audit Figures</a>
+        <a href="./architecture.html" class="nav-link active">03. Model Architecture &amp; BIS Standards</a>
+        <a href="./dossier.html" class="nav-link">04. TERRE Fellowship Dossier</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container page-content">
+    <div class="arch-grid">
+      <article class="panel">
+        <span class="badge-tag">STAGE 01 // SPECTRAL TOKENIZATION</span>
+        <h2 class="mt-8">Multi-Scale Periodic Feature Tokenizer</h2>
+        <p class="panel-desc mt-8">
+          Aqueous chemistry exhibits sharp threshold cutoffs (such as pH 6.5–8.5 and Arsenic &le; 0.01 mg/L). Each scalar reading <code>x_j</code> and its binary sensor availability mask <code>m_j &isin; {0, 1}</code> are projected across multi-frequency Fourier bases into an 80-dimensional token:
+        </p>
+        <div class="formula-box">
+          e_j(x_j, m_j) = LayerNorm( W_tok [ sin(2&pi; c_j x_j) || cos(2&pi; c_j x_j) || x_j || m_j ] + b_tok )
+        </div>
+        <p class="panel-desc">
+          Unobserved laboratory assays receive <code>m_j = 0</code>, allowing self-attention heads to route around missing sensors without median-imputation bias.
+        </p>
+      </article>
+
+      <article class="panel">
+        <span class="badge-tag">STAGE 02 // CROSS-CHEMICAL ATTENTION</span>
+        <h2 class="mt-8">Pre-LN Feature-Tokenizer Transformer + Skip Stream</h2>
+        <p class="panel-desc mt-8">
+          Three Pre-LayerNorm Multi-Head Self-Attention blocks (<code>d_model = 80</code>, <code>4 heads</code>) capture coupled chemical equilibria (TDS-to-Conductivity ionic ratios, B.O.D.–D.O.–Coliform oxygen depletion, and Chloramine–THM disinfection byproducts), fused with a direct masked skip pathway so single-pollutant exceedances are never diluted.
+        </p>
+        <div class="formula-box">
+          z_fused = [ CLS_final || GELU(LayerNorm(W_skip [ x &#8857; m || m ])) ] &isin; &#8477;^120
+        </div>
+      </article>
+
+      <article class="panel">
+        <span class="badge-tag">STAGE 03 // KOLMOGOROV-ARNOLD HEAD</span>
+        <h2 class="mt-8">ONNX-Native Radial Basis Function KAN (RBF-KAN)</h2>
+        <p class="panel-desc mt-8">
+          Replaces static linear decision layers with learnable univariate Gaussian radial basis splines along every edge, providing smooth non-linear threshold approximations while remaining 100% compatible with standard ONNX opset 14 operators:
+        </p>
+        <div class="formula-box">
+          &phi;(z_p) = w_base &middot; SiLU(z_p) + &Sigma;_g w_rbf,g &middot; exp( -(z_p - &mu;_g)^2 / (2&sigma;^2) )
+        </div>
+      </article>
+
+      <article class="panel">
+        <span class="badge-tag">STAGE 04 // UNCERTAINTY QUANTIFICATION</span>
+        <h2 class="mt-8">Split Conformal Prediction (95% Coverage Guarantee)</h2>
+        <p class="panel-desc mt-8">
+          Using out-of-fold non-conformity scores <code>s_i = 1 - p&#770;(y_i | x_i)</code>, the calibrated quantile <code>q&#770;_0.95 = 0.2243</code> constructs distribution-free prediction sets:
+        </p>
+        <div class="formula-box">
+          C_0.95(x) = { y &isin; {0, 1} : 1 - p&#770;(y | x) &le; 0.2243 }
+        </div>
+        <p class="panel-desc">
+          Singleton sets (<code>|C| = 1</code>) resolve <code>95.81%</code> of field samples at <code>99.17%</code> accuracy, while two-element sets escalate borderline samples to NABL laboratories.
+        </p>
+      </article>
+    </div>
+
+    <section class="panel mt-28">
+      <div class="panel-header">
+        <div>
+          <h2>02 // Embedded BIS IS 10500:2012 &amp; CPCB Class-A Regulatory Reference Table</h2>
+          <p class="panel-desc">
+            Every telemetry input is audited in real time against these 18 Indian statutory drinking water and surface source limits.
+          </p>
+        </div>
+      </div>
+      <div class="table-responsive">
+        <table class="audit-table large-table" id="bisReferenceTable">
+          <thead>
+            <tr>
+              <th>Parameter Key</th>
+              <th>Hydrological Parameter</th>
+              <th>Measurement Unit</th>
+              <th>Acceptable Min</th>
+              <th>Acceptable Max</th>
+              <th>Regulatory Standard Basis</th>
+            </tr>
+          </thead>
+          <tbody id="bisReferenceBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div><strong>HydroKAN-FT-QAT</strong></div>
+      <div class="footer-right">Made By Sourish Dey — <a href="https://sourishdeyportfolio.vercel.app/" target="_blank">Portfolio</a></div>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HydroKAN-FT-QAT | Live Groundwater Triage Terminal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.js"></script>
+</head>
+<body data-page="triage">
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand-block">
+        <span class="badge-tag">TERRE POLICY CENTRE // FELLOWSHIP SUBMISSION DOSSIER</span>
+        <h1 class="site-title">HydroKAN-FT-QAT</h1>
+        <p class="site-subtitle">
+          Neuro-Symbolic Periodic Feature-Tokenizer Transformer + RBF-KAN &amp; Conformal Uncertainty Engine for Indian Groundwater Screening
+        </p>
+      </div>
+      <div class="engine-status-card">
+        <div class="status-row">
+          <span class="status-dot loading" id="statusDot"></span>
+          <span class="status-label" id="statusText">INITIALIZING INT8 ONNX ENGINE...</span>
+        </div>
+        <div class="status-meta" id="statusMeta">Target: hydrokan_ft_int8_dynamic.onnx (1.95 MB)</div>
+      </div>
+    </div>
+
+    <nav class="nav-bar">
+      <div class="container nav-inner">
+        <a href="./index.html" class="nav-link active">01. Live Triage Terminal</a>
+        <a href="./validation.html" class="nav-link">02. Validation &amp; Audit Figures</a>
+        <a href="./architecture.html" class="nav-link">03. Model Architecture &amp; BIS Standards</a>
+        <a href="./dossier.html" class="nav-link">04. TERRE Fellowship Dossier</a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="kpi-strip">
+    <div class="container kpi-grid">
+      <div class="kpi-item">
+        <span class="kpi-label">INDIAN OOF ACCURACY</span>
+        <span class="kpi-value" id="kpiIndianAcc">99.50%</span>
+        <span class="kpi-sub">ROC-AUC 0.9987 (n = 1,984)</span>
+      </div>
+      <div class="kpi-item">
+        <span class="kpi-label">5-FOLD STATION-GROUPED CV</span>
+        <span class="kpi-value">98.82%</span>
+        <span class="kpi-sub">Generalization Gap: 0.37%</span>
+      </div>
+      <div class="kpi-item">
+        <span class="kpi-label">SYNTHETIC 10K STRESS TEST</span>
+        <span class="kpi-value" id="kpiSynAcc">98.06%</span>
+        <span class="kpi-sub">INT8 Retention: 100.16% vs FP32</span>
+      </div>
+      <div class="kpi-item">
+        <span class="kpi-label">CONFORMAL COVERAGE (1 - α)</span>
+        <span class="kpi-value">95.01%</span>
+        <span class="kpi-sub" id="kpiConformalQ">Threshold q̂ = 0.2243</span>
+      </div>
+    </div>
+  </section>
+
+  <main class="container main-workspace">
+    <!-- Left Column: Sensor Input Console -->
+    <section class="panel input-panel">
+      <div class="panel-header">
+        <div>
+          <h2>Field &amp; Laboratory Telemetry Input</h2>
+          <p class="panel-desc">
+            Leave unmeasured parameters blank. The availability-masked periodic tokenizer handles partial field sensor kits (minimum 3 parameters recommended).
+          </p>
+        </div>
+        <div class="preset-toolbar">
+          <span class="toolbar-label">LOAD INDIAN ARCHETYPE:</span>
+          <div id="presetButtons" class="preset-btn-group"></div>
+          <button type="button" class="btn-ghost" id="btnClearAll">Clear All</button>
+        </div>
+      </div>
+
+      <form id="sensorForm">
+        <div class="sensor-group">
+          <h3 class="group-title">Core Surface &amp; River Telemetry (CPCB / water_dataX.csv)</h3>
+          <div class="sensor-grid" id="gridCore"></div>
+        </div>
+
+        <div class="sensor-group">
+          <h3 class="group-title">Physicochemical &amp; Disinfection Parameters (BIS IS 10500:2012)</h3>
+          <div class="sensor-grid" id="gridChem"></div>
+        </div>
+
+        <div class="sensor-group">
+          <h3 class="group-title">Geogenic Trace Contaminants (CGWB Alluvial &amp; Peninsular Aquifers)</h3>
+          <div class="sensor-grid" id="gridGeogenic"></div>
+        </div>
+
+        <div class="action-bar">
+          <div class="observed-counter">
+            Active Sensors: <strong id="activeSensorCount">0</strong> / 18
+          </div>
+          <button type="submit" class="btn-primary" id="btnRunInference">
+            Run HydroKAN-FT Inference
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Right Column: Diagnostic & Conformal Triage Output -->
+    <section class="panel output-panel">
+      <div class="panel-header">
+        <div>
+          <h2>Conformal &amp; Regulatory Triage Output</h2>
+          <p class="panel-desc">
+            Simultaneous neural inference + deterministic BIS IS 10500:2012 threshold audit.
+          </p>
+        </div>
+        <span class="latency-pill" id="inferenceLatency">Latency: -- ms</span>
+      </div>
+
+      <div class="verdict-box neutral" id="verdictBox">
+        <div class="verdict-top">
+          <span class="verdict-kicker">SPLIT CONFORMAL TRIAGE VERDICT (95% EMPIRICAL COVERAGE)</span>
+          <span class="conformal-set-tag" id="conformalSetTag">Set: [ -- ]</span>
+        </div>
+        <div class="verdict-title" id="verdictTitle">Awaiting Water Sample Telemetry</div>
+        <p class="verdict-sub" id="verdictSub">
+          Select an Indian monitoring station preset or enter field parameters on the left to execute in-browser INT8 ONNX inference.
+        </p>
+      </div>
+
+      <div class="metrics-duo">
+        <div class="metric-card">
+          <div class="metric-head">
+            <span>Potability Probability</span>
+            <strong id="potabilityPercent">--%</strong>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill teal" id="potabilityBar" style="width: 0%"></div>
+          </div>
+          <span class="metric-foot">Decision Cutoff τ* = 0.500 | Brier Score = 0.0057</span>
+        </div>
+
+        <div class="metric-card">
+          <div class="metric-head">
+            <span>BIS Cumulative Severity Index</span>
+            <strong id="bisSeverityVal">0.000</strong>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill rust" id="severityBar" style="width: 0%"></div>
+          </div>
+          <span class="metric-foot">0.000 = Full BIS IS 10500 Compliance</span>
+        </div>
+      </div>
+
+      <div class="sub-section">
+        <h3>Mechanistic Contamination Risk Decomposition</h3>
+        <div class="hazard-list" id="hazardList">
+          <div class="empty-note">Run inference to view multi-label hazard probabilities.</div>
+        </div>
+      </div>
+
+      <div class="sub-section">
+        <h3>BIS IS 10500:2012 &amp; CPCB Regulatory Audit</h3>
+        <div id="bisAuditContainer">
+          <div class="empty-note">No threshold violations evaluated yet.</div>
+        </div>
+      </div>
+
+      <div class="sub-section">
+        <div class="xai-header">
+          <h3>Local Perturbation Feature Attribution (ΔP Potability)</h3>
+          <button type="button" class="btn-ghost btn-sm" id="btnComputeXAI" disabled>
+            Compute Sensor Sensitivity
+          </button>
+        </div>
+        <div id="xaiContainer">
+          <div class="empty-note">Click "Compute Sensor Sensitivity" after running inference to inspect leave-one-sensor-out impact.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div><strong>HydroKAN-FT-QAT</strong></div>
+      <div class="footer-right"><a href="https://sourishdeyportfolio.vercel.app/" target="_blank">Portfolio</a></div>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>

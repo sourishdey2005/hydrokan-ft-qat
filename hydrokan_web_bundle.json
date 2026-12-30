@@ -1,0 +1,169 @@
+{
+  "model_file": "hydrokan_ft_int8_dynamic.onnx",
+  "architecture": "HydroKAN-FT-QAT (Periodic-Embedding Feature-Tokenizer + RBF-KAN + INT8 QDQ)",
+  "input_names": [
+    "raw_features",
+    "availability_mask"
+  ],
+  "output_names": [
+    "potability_prob",
+    "hazard_probs",
+    "bis_severity"
+  ],
+  "canonical_features": [
+    "temp",
+    "do",
+    "ph",
+    "conductivity",
+    "bod",
+    "nitrate",
+    "fecal_coliform",
+    "total_coliform",
+    "hardness",
+    "solids",
+    "chloramines",
+    "sulfate",
+    "organic_carbon",
+    "trihalomethanes",
+    "turbidity",
+    "fluoride",
+    "arsenic",
+    "iron"
+  ],
+  "feature_units": {
+    "temp": "\u00b0C",
+    "do": "mg/L",
+    "ph": "pH",
+    "conductivity": "\u00b5mhos/cm",
+    "bod": "mg/L",
+    "nitrate": "mg/L",
+    "fecal_coliform": "MPN/100ml",
+    "total_coliform": "MPN/100ml",
+    "hardness": "mg/L",
+    "solids": "mg/L",
+    "chloramines": "mg/L",
+    "sulfate": "mg/L",
+    "organic_carbon": "mg/L",
+    "trihalomethanes": "\u00b5g/L",
+    "turbidity": "NTU",
+    "fluoride": "mg/L",
+    "arsenic": "mg/L",
+    "iron": "mg/L"
+  },
+  "bis_limits": {
+    "temp": [
+      0.0,
+      35.0
+    ],
+    "do": [
+      6.0,
+      15.0
+    ],
+    "ph": [
+      6.5,
+      8.5
+    ],
+    "conductivity": [
+      0.0,
+      750.0
+    ],
+    "bod": [
+      0.0,
+      2.0
+    ],
+    "nitrate": [
+      0.0,
+      45.0
+    ],
+    "fecal_coliform": [
+      0.0,
+      0.0
+    ],
+    "total_coliform": [
+      0.0,
+      50.0
+    ],
+    "hardness": [
+      0.0,
+      200.0
+    ],
+    "solids": [
+      0.0,
+      500.0
+    ],
+    "chloramines": [
+      0.0,
+      4.0
+    ],
+    "sulfate": [
+      0.0,
+      200.0
+    ],
+    "organic_carbon": [
+      0.0,
+      4.0
+    ],
+    "trihalomethanes": [
+      0.0,
+      80.0
+    ],
+    "turbidity": [
+      0.0,
+      1.0
+    ],
+    "fluoride": [
+      0.0,
+      1.0
+    ],
+    "arsenic": [
+      0.0,
+      0.01
+    ],
+    "iron": [
+      0.0,
+      0.3
+    ]
+  },
+  "hazard_labels": [
+    "Salinity & Mineralization Risk",
+    "Organic & Biological Contamination",
+    "Nutrient & Disinfectant Toxicity",
+    "Geogenic Trace-Element Hazard"
+  ],
+  "conformal_alpha": 0.05,
+  "conformal_q_hat": 0.224307581782341,
+  "benchmark_metrics": {
+    "indian_oof_accuracy_pct": 99.5,
+    "indian_oof_roc_auc": 0.9987,
+    "synthetic_10k_int8_accuracy_pct": 98.06,
+    "synthetic_10k_roc_auc": 0.9976,
+    "quantization_accuracy_delta_pct": 0.16
+  },
+  "presets": [
+    {
+      "name": "Clean Indian Surface Station (BIS Compliant)",
+      "state": "PONDICHERRY",
+      "station": "1685_ARASALAR RIVER KARAIKAL REGION, PONDICHERRY",
+      "values": {
+        "temp": 29.0,
+        "ph": 7.3,
+        "conductivity": 386.0,
+        "nitrate": 0.2
+      }
+    },
+    {
+      "name": "Contaminated Indian Station (CPCB Alert)",
+      "state": "DAMAN & DIU",
+      "station": "1393_DAMANGANGA AT D/S OF MADHUBAN, DAMAN",
+      "values": {
+        "temp": 30.6,
+        "do": 6.7,
+        "ph": 7.5,
+        "conductivity": 203.0,
+        "nitrate": 0.1,
+        "fecal_coliform": 11.0,
+        "total_coliform": 27.0
+      }
+    }
+  ]
+}
